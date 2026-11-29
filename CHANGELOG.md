@@ -15,6 +15,9 @@ All notable changes to this project are documented here. The format follows
   session-exchange.com, with its install command, and exit 2. Plain `launch`, `launch --a4sx-session` and
   `login` work as before.
 - The package description on PyPI is the current README, which names the full CLI first.
+- The client scrub is copied from the a4sx CLI 0.59.56 (it was 0.10.61): it now also redacts mesh codes and
+  a4sx refresh tokens, among the CLI's other rules since then. `tools/vendor_scrub.py --check` covers the
+  CLI's `a4sx_token` rule.
 
 ## [0.11.0] - 2026-10-16
 
