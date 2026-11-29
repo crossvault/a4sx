@@ -476,12 +476,15 @@ def test_python_dash_m(tmp_path):
 @pytest.mark.parametrize("argv", [["mesh"], ["mesh", "list"], ["--base", "https://x.example", "mesh", "peers", "m"],
                                   ["launch", "--cell", "c"], ["launch", "--new-cell", "--mesh", "msh_x"],
                                   ["launch", "--join", "-"], ["launch", "--harness=grok", "--cell", "g"],
-                                  ["launch", "--ipc-proxy"]])
+                                  ["launch", "--ipc-proxy"], ["cell", "diagnose"], ["cell", "who", "ins_x"],
+                                  ["launch", "--new", "--mesh", "m"], ["launch", "--new-session"],
+                                  ["launch", "--auto-allow-ipc-messages", "--cell", "c"],
+                                  ["launch", "--cel", "a4sx_mcc_SECRETCODE"]])
 def test_meshes_and_cells_point_to_the_full_cli(argv, capsys, monkeypatch):
     monkeypatch.setattr(cli.os, "name", "posix")
     assert cli.main(argv) == 2
     err = capsys.readouterr().err
-    assert err.strip() == cli.FULL_CLI_TEXT
+    assert err.strip() == cli.FULL_CLI_TEXT and "SECRETCODE" not in err   # a mistyped flag's value is never echoed
     assert "curl -fsSL https://session-exchange.com/install.sh | sh" in err and "irm" not in err
 
 
@@ -492,6 +495,8 @@ def test_on_windows_the_powershell_line_follows(capsys, monkeypatch):
 
 
 @pytest.mark.parametrize("argv", [["launch"], ["launch", "--a4sx-session", "x"], ["launch", "--", "--cell"],
-                                  ["push", "mesh.jsonl"], ["login", "--help"]])
+                                  ["launch", "--a4sx-session=x", "--from-compact", "--trust-base"],
+                                  ["--base", "https://x.example", "launch", "--base", "https://y.example"],
+                                  ["launch", "--help"], ["push", "mesh.jsonl"], ["login", "--help"]])
 def test_the_packages_own_commands_are_left_alone(argv):
     assert cli._full_cli_only(argv) is False

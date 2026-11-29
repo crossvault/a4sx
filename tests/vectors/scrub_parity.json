@@ -71,6 +71,38 @@
    }
   },
   {
+   "name": "a4sx cell code",
+   "input": "paste a4sx_m\u2063cc_4LP\u2063JpPtJq\u2063vAzVgR\u20633VnafL\u2063PC5Jq5\u2063T when asked",
+   "full": {
+    "output": "paste [REDACTED] when asked",
+    "counts": {
+     "a4sx_token": 1
+    },
+    "hits": [
+     {
+      "line": 1,
+      "col": 7,
+      "rule": "a4sx_token",
+      "chars": 37
+     }
+    ]
+   },
+   "secrets-only": {
+    "output": "paste [REDACTED] when asked",
+    "counts": {
+     "a4sx_token": 1
+    },
+    "hits": [
+     {
+      "line": 1,
+      "col": 7,
+      "rule": "a4sx_token",
+      "chars": 37
+     }
+    ]
+   }
+  },
+  {
    "name": "anthropic key",
    "input": "ANTHRO\u2063PIC_AP\u2063I_KEY=\u2063sk-ant\u2063-api03\u2063-rWVuw\u2063czPiLH\u2063rxjvbn\u2063kWwW2f\u2063jAJXHn\u2063t6gXbt\u2063XdQVy",
    "full": {

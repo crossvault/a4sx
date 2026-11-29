@@ -910,13 +910,16 @@ FULL_CLI_TEXT = ("This is the a4sx Python SDK and small CLI from PyPI. Meshes an
                  "`a4sx launch --cell`, `--join`) come with the full a4sx CLI: "
                  "curl -fsSL https://session-exchange.com/install.sh | sh")
 FULL_CLI_TEXT_WINDOWS = "On Windows: irm https://session-exchange.com/install.ps1 | iex"
-#: `launch` flags that only the full CLI has (a cell, a mesh, a join, another agent, the mesh proxy)
-FULL_CLI_LAUNCH_FLAGS = ("--cell", "--new-cell", "--mesh", "--join", "--harness", "--ipc-proxy")
+#: `launch` flags of this package's own; any other `launch` flag is the full CLI's (--cell, --new-cell, --mesh,
+#: --join, --harness, …), and gets the pointer instead of an argparse error that would echo its value (a cell code)
+SMALL_LAUNCH_FLAGS = (SESSION_FLAG, "--from-compact", "--trust-base", "--base", "-h", "--help")
+#: the full CLI's commands this package doesn't have
+FULL_CLI_COMMANDS = ("mesh", "cell")
 
 
 def _full_cli_only(argv: Sequence[str]) -> bool:
-    """`mesh …`, and `launch` with a mesh or cell flag (before `--`): the full CLI's, never this package's. Plain
-    `launch` and `launch --a4sx-session NAME` stay this package's."""
+    """`mesh …`, `cell …`, and `launch` with any flag this package's `launch` doesn't take (before `--`): the full
+    CLI's, never this package's. Plain `launch` and `launch --a4sx-session NAME` stay this package's."""
     words, skip = [], False
     for w in argv:
         if skip:
@@ -928,11 +931,12 @@ def _full_cli_only(argv: Sequence[str]) -> bool:
     if not words:
         return False
     cmd = words[0]
-    if cmd == "mesh":
+    if cmd in FULL_CLI_COMMANDS:
         return True
     if cmd == "launch":
         own = argv[:argv.index("--")] if "--" in argv else argv
-        return any(w == f or w.startswith(f + "=") for w in own for f in FULL_CLI_LAUNCH_FLAGS)
+        flags = [w.split("=", 1)[0] for w in own[own.index("launch") + 1:] if w.startswith("-")]
+        return any(f not in SMALL_LAUNCH_FLAGS for f in flags)
     return False
 
 
