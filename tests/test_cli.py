@@ -497,6 +497,8 @@ def test_on_windows_the_powershell_line_follows(capsys, monkeypatch):
 @pytest.mark.parametrize("argv", [["launch"], ["launch", "--a4sx-session", "x"], ["launch", "--", "--cell"],
                                   ["launch", "--a4sx-session=x", "--from-compact", "--trust-base"],
                                   ["--base", "https://x.example", "launch", "--base", "https://y.example"],
-                                  ["launch", "--help"], ["push", "mesh.jsonl"], ["login", "--help"]])
+                                  ["launch", "--help"], ["push", "mesh.jsonl"], ["login", "--help"],
+                                  ["launch", "--trust", "--a4sx-sess", "foo"], ["launch", "--from"],
+                                  ["launch", "--a4sx-session", "-"]])
 def test_the_packages_own_commands_are_left_alone(argv):
     assert cli._full_cli_only(argv) is False

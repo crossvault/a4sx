@@ -935,8 +935,11 @@ def _full_cli_only(argv: Sequence[str]) -> bool:
         return True
     if cmd == "launch":
         own = argv[:argv.index("--")] if "--" in argv else argv
-        flags = [w.split("=", 1)[0] for w in own[own.index("launch") + 1:] if w.startswith("-")]
-        return any(f not in SMALL_LAUNCH_FLAGS for f in flags)
+        flags = [w.split("=", 1)[0] for w in own[own.index("launch") + 1:] if w.startswith("--") or w in ("-h",)]
+
+        def ours(f: str) -> bool:   # argparse takes a unique prefix of a long option (`--trust`): so does this
+            return f in SMALL_LAUNCH_FLAGS or len([x for x in SMALL_LAUNCH_FLAGS if x.startswith(f)]) == 1
+        return any(not ours(f) for f in flags)
     return False
 
 
