@@ -18,7 +18,14 @@ jobs:
       matrix:
         os: [ubuntu-latest]
         python-version: ["3.9", "3.10", "3.11", "3.12", "3.13"]
+        # setup-python has no 3.9 for the newer Ubuntu image ubuntu-latest became: 3.9 (pyproject's minimum)
+        # stays tested, on ubuntu-24.04
+        exclude:
+          - os: ubuntu-latest
+            python-version: "3.9"
         include:
+          - os: ubuntu-24.04
+            python-version: "3.9"
           - os: macos-latest
             python-version: "3.12"
     steps:
