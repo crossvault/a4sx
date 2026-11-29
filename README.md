@@ -8,8 +8,8 @@
 > CLI doesn't see a sign-in made here; on Windows neither sees the other's (see
 > [Compatibility](#compatibility)).
 >
-> This package's scrub was copied from CLI 0.10.61 and is well behind the current CLI's. Don't use this
-> package to upload sessions; use the official CLI.
+> This package's scrub was copied from the a4sx CLI 0.59.56 (2026-11-28). To upload sessions, use the
+> official CLI.
 
 <!--
 SPDX-FileCopyrightText: 2026 crossVault GmbH
@@ -25,8 +25,8 @@ as a new local session. `a4sx` is the command-line tool and Python SDK for
 [session-exchange.com](https://session-exchange.com).
 
 - **Push** a session to your private library: Claude Code and Codex CLI transcripts, and Grok Build
-  session folders. A client-side scrub (secrets and personal data, copied from the a4sx CLI 0.10.61, which has
-  moved on since) runs *before* anything leaves your machine, and push tells you exactly what it changed.
+  session folders. A client-side scrub (secrets and personal data, copied from the a4sx CLI 0.59.56
+  (2026-11-28)) runs *before* anything leaves your machine, and push tells you exactly what it changed.
 - **Resume** a saved session anywhere: `a4sx resume <name>` writes it as a fresh Claude Code
   session in the directory you are in and starts `claude --resume`. Your saved copy never changes.
 - **Lineage**: a session you resumed and push again is recorded as a child of the one it came from,
@@ -84,7 +84,7 @@ a4sx: new local session 0b6f… seeded from my-work-… (in /home/me/app)
 pass arguments to `claude` after `--`, e.g. `a4sx resume my-work -- --model opus`.
 
 To save sessions to your library, use the official a4sx CLI (`a4sx push` there), not this package:
-its scrub is well behind the CLI's.
+its scrub is a copy, made at a release, and the CLI's own is always the current one.
 
 ## Commands
 
@@ -124,7 +124,7 @@ its scrub is well behind the CLI's.
   changed lines, the rules that fired (never the values), and the sha256 of your file and of the
   upload. The server scrubs again before storing. Both are pattern-based backstops, **not a
   guarantee**: review what you push (`--dry-run` shows every change, with line and column).
-- The client scrub applies the a4sx CLI 0.10.61's rules: API keys and tokens
+- The client scrub applies the a4sx CLI 0.59.56's rules (2026-11-28): API keys and tokens
   (Anthropic, OpenAI, xAI, Groq, Google, GitHub, Slack, AWS, Stripe, z.ai, a4sx tokens, JWTs), bearer,
   basic and digest auth, AWS request signatures, credentials in URLs, private keys, secret-named
   assignments, command-line passwords (`mysql -p`, `curl -u`, `--password`, ...), Google Sheet ids,
@@ -198,8 +198,8 @@ Then run `claude --resume <id>`.
   installer's `A4SX_BIN_DIR` or pipx's `PIPX_BIN_DIR`.
 - This package does not include older command aliases, the launch profiles or the workspace-admin
   commands; keep using the installer's script if you rely on those.
-- The client scrub is a copy of the installer's CLI 0.10.61 scrub, made with `tools/vendor_scrub.py`, and
-  is well behind the current CLI's. A newer copy reaches this package only with a release.
+- The client scrub is a copy of the installer's CLI 0.59.56 scrub (2026-11-28), made with
+  `tools/vendor_scrub.py`. A newer copy reaches this package only with a release.
 
 ## Development
 

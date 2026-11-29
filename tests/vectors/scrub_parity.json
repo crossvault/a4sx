@@ -1,5 +1,5 @@
 {
- "cli_version": "0.10.61",
+ "cli_version": "0.59.56",
  "join": "\u2063",
  "modes": [
   "full",
@@ -34,6 +34,70 @@
       "col": 13,
       "rule": "github_token",
       "chars": 40
+     }
+    ]
+   }
+  },
+  {
+   "name": "a4sx refresh token",
+   "input": "rt=a4s\u2063x_rt_Y\u2063qv6UXW\u2063yNXAKg\u2063aikek9\u2063faWFjC\u2063o2qCpA\u2063GusreC\u2063crwN6U in the log",
+   "full": {
+    "output": "rt=[REDACTED] in the log",
+    "counts": {
+     "a4sx_token": 1
+    },
+    "hits": [
+     {
+      "line": 1,
+      "col": 4,
+      "rule": "a4sx_token",
+      "chars": 51
+     }
+    ]
+   },
+   "secrets-only": {
+    "output": "rt=[REDACTED] in the log",
+    "counts": {
+     "a4sx_token": 1
+    },
+    "hits": [
+     {
+      "line": 1,
+      "col": 4,
+      "rule": "a4sx_token",
+      "chars": 51
+     }
+    ]
+   }
+  },
+  {
+   "name": "a4sx cell code",
+   "input": "paste a4sx_m\u2063cc_4LP\u2063JpPtJq\u2063vAzVgR\u20633VnafL\u2063PC5Jq5\u2063T when asked",
+   "full": {
+    "output": "paste [REDACTED] when asked",
+    "counts": {
+     "a4sx_token": 1
+    },
+    "hits": [
+     {
+      "line": 1,
+      "col": 7,
+      "rule": "a4sx_token",
+      "chars": 37
+     }
+    ]
+   },
+   "secrets-only": {
+    "output": "paste [REDACTED] when asked",
+    "counts": {
+     "a4sx_token": 1
+    },
+    "hits": [
+     {
+      "line": 1,
+      "col": 7,
+      "rule": "a4sx_token",
+      "chars": 37
      }
     ]
    }

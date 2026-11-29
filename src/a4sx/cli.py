@@ -905,9 +905,52 @@ def build_parser() -> argparse.ArgumentParser:
     return ap
 
 
+#: meshes and cells are the full a4sx CLI's (session-exchange.com); this package never runs them
+FULL_CLI_TEXT = ("This is the a4sx Python SDK and small CLI from PyPI. Meshes and cells (`a4sx mesh`, "
+                 "`a4sx launch --cell`, `--join`) come with the full a4sx CLI: "
+                 "curl -fsSL https://session-exchange.com/install.sh | sh")
+FULL_CLI_TEXT_WINDOWS = "On Windows: irm https://session-exchange.com/install.ps1 | iex"
+#: `launch` flags of this package's own; any other `launch` flag is the full CLI's (--cell, --new-cell, --mesh,
+#: --join, --harness, …), and gets the pointer instead of an argparse error that would echo its value (a cell code)
+SMALL_LAUNCH_FLAGS = (SESSION_FLAG, "--from-compact", "--trust-base", "--base", "-h", "--help")
+#: the full CLI's commands this package doesn't have
+FULL_CLI_COMMANDS = ("mesh", "cell")
+
+
+def _full_cli_only(argv: Sequence[str]) -> bool:
+    """`mesh …`, `cell …`, and `launch` with any flag this package's `launch` doesn't take (before `--`): the full
+    CLI's, never this package's. Plain `launch` and `launch --a4sx-session NAME` stay this package's."""
+    words, skip = [], False
+    for w in argv:
+        if skip:
+            skip = False
+        elif w == "--base":   # the global option's value is no command
+            skip = True
+        elif not w.startswith("-"):
+            words.append(w)
+    if not words:
+        return False
+    cmd = words[0]
+    if cmd in FULL_CLI_COMMANDS:
+        return True
+    if cmd == "launch":
+        own = argv[:argv.index("--")] if "--" in argv else argv
+        flags = [w.split("=", 1)[0] for w in own[own.index("launch") + 1:] if w.startswith("--") or w in ("-h",)]
+
+        def ours(f: str) -> bool:   # argparse takes a unique prefix of a long option (`--trust`): so does this
+            return f in SMALL_LAUNCH_FLAGS or len([x for x in SMALL_LAUNCH_FLAGS if x.startswith(f)]) == 1
+        return any(not ours(f) for f in flags)
+    return False
+
+
 def main(argv: Optional[Sequence[str]] = None) -> int:
     ap = build_parser()
     argv = list(sys.argv[1:] if argv is None else argv)
+    if _full_cli_only(argv):
+        _err(FULL_CLI_TEXT)
+        if os.name == "nt":
+            _err(FULL_CLI_TEXT_WINDOWS)
+        return 2
     extra: List[str] = []
     if "--" in argv:  # everything after `--` is for claude (argparse mishandles `--` with subcommands)
         i = argv.index("--")

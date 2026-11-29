@@ -5,4 +5,4 @@
 The command-line tool is ``a4sx`` (:mod:`a4sx.cli`); the importable API is :mod:`a4sx.sdk`.
 """
 
-__version__ = "0.11.0"
+__version__ = "0.11.1"

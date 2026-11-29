@@ -6,6 +6,20 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.11.1] - 2026-11-29
+
+### Changed
+
+- `a4sx mesh …`, `a4sx cell …`, and `a4sx launch` with a flag of the full CLI's (`--cell`, `--new-cell`,
+  `--mesh`, `--join`, `--harness`, …) now say that meshes and cells come with the full a4sx CLI from
+  session-exchange.com, with its install command (and on Windows the PowerShell one), and exit 2. A
+  mistyped flag's value, such as a cell code, is never echoed. Plain `launch`, `launch --a4sx-session` and
+  `login` work as before.
+- The package description on PyPI is the current README, which names the full CLI first.
+- The client scrub is copied from the a4sx CLI 0.59.56 (it was 0.10.61): it now also redacts mesh codes and
+  a4sx refresh tokens, among the CLI's other rules since then. `tools/vendor_scrub.py --check` covers the
+  CLI's `a4sx_token` rule.
+
 ## [0.11.0] - 2026-10-16
 
 First release as a Python package. Before this, `a4sx` was a single script distributed by the
