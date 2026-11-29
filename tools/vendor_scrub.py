@@ -111,6 +111,7 @@ def corpus() -> list[tuple[str, str]]:
     sess = _a("ge", "_sess_", K("sess", 24))
     getok = _a("ge", "_tok_", K("getok", 36))
     pt = _a("p", "t_", K("pt", 32))
+    a4rt = _a("a4", "sx_rt_", K("a4rt", 43))
     jwt = _a("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9", ".", "eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkV4YW1wbGUifQ",
              ".", K("jwt", 43))
     pem = _a("-----BEGIN RSA ", "PRIVATE", " KEY-----\n", "MIIEow", K("pem", 480), "\n-----END RSA ",
@@ -122,6 +123,7 @@ def corpus() -> list[tuple[str, str]]:
     dig = [K(f"dig{i}", 32, hx) for i in range(3)]
     cases = [
         ("github token", f"pushed with {gh} today"),
+        ("a4sx refresh token", f"rt={a4rt} in the log"),
         ("anthropic key", f"ANTHROPIC_API_KEY={ant}"),
         ("openai key", f"export OPENAI_API_KEY={oai}"),
         ("aws key pair", _a("aws_access_key_id = ", akid, "\naws_secret_access_key = ", aws_secret)),
