@@ -905,9 +905,45 @@ def build_parser() -> argparse.ArgumentParser:
     return ap
 
 
+#: meshes and cells are the full a4sx CLI's (session-exchange.com); this package never runs them
+FULL_CLI_TEXT = ("This is the a4sx Python SDK and small CLI from PyPI. Meshes and cells (`a4sx mesh`, "
+                 "`a4sx launch --cell`, `--join`) come with the full a4sx CLI: "
+                 "curl -fsSL https://session-exchange.com/install.sh | sh")
+FULL_CLI_TEXT_WINDOWS = "On Windows: irm https://session-exchange.com/install.ps1 | iex"
+#: `launch` flags that only the full CLI has (a cell, a mesh, a join, another agent, the mesh proxy)
+FULL_CLI_LAUNCH_FLAGS = ("--cell", "--new-cell", "--mesh", "--join", "--harness", "--ipc-proxy")
+
+
+def _full_cli_only(argv: Sequence[str]) -> bool:
+    """`mesh …`, and `launch` with a mesh or cell flag (before `--`): the full CLI's, never this package's. Plain
+    `launch` and `launch --a4sx-session NAME` stay this package's."""
+    words, skip = [], False
+    for w in argv:
+        if skip:
+            skip = False
+        elif w == "--base":   # the global option's value is no command
+            skip = True
+        elif not w.startswith("-"):
+            words.append(w)
+    if not words:
+        return False
+    cmd = words[0]
+    if cmd == "mesh":
+        return True
+    if cmd == "launch":
+        own = argv[:argv.index("--")] if "--" in argv else argv
+        return any(w == f or w.startswith(f + "=") for w in own for f in FULL_CLI_LAUNCH_FLAGS)
+    return False
+
+
 def main(argv: Optional[Sequence[str]] = None) -> int:
     ap = build_parser()
     argv = list(sys.argv[1:] if argv is None else argv)
+    if _full_cli_only(argv):
+        _err(FULL_CLI_TEXT)
+        if os.name == "nt":
+            _err(FULL_CLI_TEXT_WINDOWS)
+        return 2
     extra: List[str] = []
     if "--" in argv:  # everything after `--` is for claude (argparse mishandles `--` with subcommands)
         i = argv.index("--")

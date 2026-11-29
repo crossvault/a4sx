@@ -7,7 +7,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "a4sx"
-version = "0.11.0"
+version = "0.11.1"
 description = "Save, share and resume coding-agent sessions: the a4sx command-line tool and session SDK."
 readme = "README.md"
 requires-python = ">=3.9"
