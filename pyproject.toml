@@ -8,13 +8,13 @@ build-backend = "hatchling.build"
 [project]
 name = "a4sx"
 version = "0.11.1"
-description = "Save, share and resume coding-agent sessions: the a4sx command-line tool and session SDK."
+description = "Python SDK and small CLI for a4sx (session-exchange.com): save, search and resume coding-agent sessions. The full a4sx CLI with meshes is on the site."
 readme = "README.md"
 requires-python = ">=3.9"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE", "LICENSES/*"]
 authors = [{ name = "crossVault GmbH" }]
-keywords = ["claude-code", "claude", "codex", "grok", "session", "transcript", "resume", "agent", "cli", "sdk"]
+keywords = ["claude-code", "claude", "codex", "grok", "session", "transcript", "resume", "agent", "cli", "sdk", "a4sx", "mesh"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Environment :: Console",
